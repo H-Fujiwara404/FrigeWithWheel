@@ -1,0 +1,221 @@
+/* --------------------
+   全体レイアウトと基本スタイル
+-------------------- */
+body {
+    font-family: sans-serif;
+    background-color: #f9f9f9;
+    color: #333;
+    line-height: 1.6;
+    max-width: 960px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+h1, h2, h3 {
+    border-bottom: 2px solid #ddd;
+}
+
+a {
+    color: #2196F3;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+nav {
+    background-color: #fff;
+    border-bottom: 1px solid #ccc;
+    padding: 10px 0;
+    margin-bottom: 30px;
+}
+
+nav p {
+    margin: 0;
+}
+
+/* --------------------
+   検索フォーム
+-------------------- */
+form {
+    margin-top: 20px;
+    margin-bottom: 30px;
+}
+
+
+input[type="submit"],
+button {
+    font-size: 16px;
+    padding: 10px;
+    margin: 5px 0;
+    display: block;
+    width: 300px;
+    box-sizing: border-box;
+}
+
+input[type="checkbox"] {
+    margin-right: 8px;
+    width: auto;
+    display: inline-block;
+}
+
+button {
+    background-color: #2196F3;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #1976D2;
+}
+
+label {
+    font-weight: bold;
+    margin-top: 10px;
+    display: block;
+}
+
+/* --------------------
+   フラッシュメッセージ・通知
+-------------------- */
+.error-message {
+    color: red;
+    margin-top: 10px;
+}
+
+.success-message {
+    color: green;
+    margin-top: 10px;
+}
+
+.empty {
+    color: #888;
+    font-style: italic;
+    margin-top: 10px;
+}
+
+/* --------------------
+   レイアウト：並列表示用
+-------------------- */
+.container {
+    display: flex;
+    gap: 20px;
+}
+
+/* 左：レシピ一覧 */
+.main-content {
+    flex: 3;
+}
+
+/* 右：カテゴリリスト */
+.sidebar {
+    flex: 1;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+.category-list h2 {
+    margin-top: 0;
+}
+
+.category-list ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.category-list li {
+    margin-bottom: 10px;
+}
+
+/* --------------------
+   レシピカード（グリッド）
+-------------------- */
+.recipes-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);  /* ← 3列固定 */
+    gap: 20px;
+}
+
+
+.recipe {
+    background-color: #fff;
+    padding: 0px 15px 15px 15px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+.recipe img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 5px;
+}
+
+/* --------------------
+   買い物リスト
+-------------------- */
+ul.shopping-list {
+    list-style: none;
+    padding: 0;
+}
+
+ul.shopping-list li {
+    border-bottom: 1px solid #eee;
+    padding: 8px 0;
+}
+.recipe-image {
+    width: 100%;        /* 横幅は親要素いっぱい */
+    max-height: 300px;  /* 高さは最大300pxに制限 */
+    object-fit: contain; /* トリミングせずに全体表示 */
+    background-color: #f0f0f0; /* 余白部分の背景色（任意） */
+    border-radius: 8px;
+    margin-bottom: 20px;
+    display: block;
+}
+
+
+/* --------------------
+   レスポンシブ対応
+-------------------- */
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+    }
+
+    .main-content,
+    .sidebar {
+        width: 100%;
+    }
+
+    .recipes-grid {
+        grid-template-columns: 1fr;  /* スマホでは1列に */
+    }
+}
+
+.input-field {
+    width: 300px;      /* 任意の幅に調整 */
+    padding: 8px;
+    margin-bottom: 10px;
+    box-sizing: border-box; /* パディングやボーダーを含めて幅を計算 */
+}
+
+.form-group {
+    margin-bottom: 15px;
+    display: flex;
+    flex-direction: column;
+}
+
+.input-field {
+    width: 300px;
+    padding: 8px;
+    box-sizing: border-box;
+}
+
+.serch-field {
+    width: 300px;
+    padding: 8px;
+    box-sizing: border-box;
+}
